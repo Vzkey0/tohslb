@@ -133,7 +133,7 @@ function AppShell() {
                   {settings.siteTitle}
                 </div>
                 <div className="text-[11px] font-medium text-slate-400">
-                  {players.length} ranked players · Celestial · Mythical · Champion
+                  {players.length} ranked players · Top 100 Skill Ladder
                 </div>
               </div>
             </button>

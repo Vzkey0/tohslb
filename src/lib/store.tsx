@@ -35,12 +35,12 @@ import { calculateRating } from './rating';
 import { isSupabaseConfigured, supabase } from './supabase';
 
 const STORAGE_KEYS = {
-  players: 'tohslb_players_v6',
-  rules: 'tohslb_rules_v6',
-  settings: 'tohslb_settings_v6',
-  moderators: 'tohslb_moderators_v6',
-  auditLogs: 'tohslb_audit_logs_v6',
-  demoSession: 'tohslb_demo_mod_v6',
+  players: 'tohslb_players_v7',
+  rules: 'tohslb_rules_v7',
+  settings: 'tohslb_settings_v7',
+  moderators: 'tohslb_moderators_v7',
+  auditLogs: 'tohslb_audit_logs_v7',
+  demoSession: 'tohslb_demo_mod_v7',
 } as const;
 
 export interface ActiveModeratorSession {

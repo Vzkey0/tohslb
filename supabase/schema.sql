@@ -79,7 +79,7 @@ create table if not exists public.players (
   id uuid primary key default gen_random_uuid(),
   rank_no integer not null check (rank_no > 0),
   username text not null,
-  tier text not null check (tier in ('Celestial', 'Mythical', 'Champion')),
+  tier text not null check (tier in ('Celestial', 'Mythical', 'Champion', 'Diamond', 'Gold', 'Silver', 'Bronze')),
   speed_sources text[] not null default '{}',
   device text not null default 'PC',
   country text not null,

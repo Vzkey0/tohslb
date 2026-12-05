@@ -25,8 +25,9 @@ export function TiersOverviewView({
           Tier Breakdown
         </h2>
         <p className="mt-1 max-w-2xl text-sm text-slate-300">
-          Distribution and average performance across Celestial, Mythical, and Champion.
-          Select any tier to jump straight to its filtered leaderboard.
+          Distribution and average performance across all 7 ranks — Celestial (#1–5),
+          Mythical (#6–10), Champion (#11–15), Diamond (#16–20), Gold (#21–25),
+          Silver (#26–30), and Bronze (#31–100).
         </p>
       </div>
 
@@ -59,7 +60,7 @@ export function TiersOverviewView({
                         {list.length}
                       </div>
                       <div className="font-mono text-[11px] text-slate-400">
-                        {minRank && maxRank ? `#${minRank}–#${maxRank}` : 'Empty'}
+                        {minRank && maxRank ? `#${minRank}–#${maxRank}` : meta.rankRange}
                       </div>
                     </div>
                   </div>

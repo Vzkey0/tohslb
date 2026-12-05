@@ -38,6 +38,10 @@ const TIER_ORDER: Record<Tier, number> = {
   Celestial: 1,
   Mythical: 2,
   Champion: 3,
+  Diamond: 4,
+  Gold: 5,
+  Silver: 6,
+  Bronze: 7,
 };
 
 const textCollator = new Intl.Collator(undefined, {
@@ -205,6 +209,10 @@ export function LeaderboardView({
       Celestial: 0,
       Mythical: 0,
       Champion: 0,
+      Diamond: 0,
+      Gold: 0,
+      Silver: 0,
+      Bronze: 0,
     };
     for (const p of players) counts[p.tier] += 1;
     return counts;

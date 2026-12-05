@@ -1,6 +1,21 @@
-export type Tier = 'Celestial' | 'Mythical' | 'Champion';
+export type Tier =
+  | 'Celestial'
+  | 'Mythical'
+  | 'Champion'
+  | 'Diamond'
+  | 'Gold'
+  | 'Silver'
+  | 'Bronze';
 
-export const TIERS: Tier[] = ['Celestial', 'Mythical', 'Champion'];
+export const TIERS: Tier[] = [
+  'Celestial',
+  'Mythical',
+  'Champion',
+  'Diamond',
+  'Gold',
+  'Silver',
+  'Bronze',
+];
 
 export const SPEED_SOURCE_PRESETS = [
   'Bounces',

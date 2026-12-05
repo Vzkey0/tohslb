@@ -460,7 +460,7 @@ dialog.toh-modal[open]:where(:not([data-closing]))::backdrop {
 }
 
 .leaderboard-table tbody tr[data-tier="Celestial"] th[scope="row"] {
-  background-color: #161414;
+  background-color: #191815;
 }
 
 .leaderboard-table tbody tr[data-tier="Mythical"] th[scope="row"] {
@@ -468,7 +468,23 @@ dialog.toh-modal[open]:where(:not([data-closing]))::backdrop {
 }
 
 .leaderboard-table tbody tr[data-tier="Champion"] th[scope="row"] {
-  background-color: #121121;
+  background-color: #141122;
+}
+
+.leaderboard-table tbody tr[data-tier="Diamond"] th[scope="row"] {
+  background-color: #0d1822;
+}
+
+.leaderboard-table tbody tr[data-tier="Gold"] th[scope="row"] {
+  background-color: #19160f;
+}
+
+.leaderboard-table tbody tr[data-tier="Silver"] th[scope="row"] {
+  background-color: #14171f;
+}
+
+.leaderboard-table tbody tr[data-tier="Bronze"] th[scope="row"] {
+  background-color: #1a1310;
 }
 
 .leaderboard-table tbody tr:hover th[scope="row"] {
@@ -476,7 +492,7 @@ dialog.toh-modal[open]:where(:not([data-closing]))::backdrop {
 }
 
 .leaderboard-table tbody tr[data-tier="Celestial"]:hover th[scope="row"] {
-  background-color: #241d15;
+  background-color: #27241a;
 }
 
 .leaderboard-table tbody tr[data-tier="Mythical"]:hover th[scope="row"] {
@@ -484,7 +500,23 @@ dialog.toh-modal[open]:where(:not([data-closing]))::backdrop {
 }
 
 .leaderboard-table tbody tr[data-tier="Champion"]:hover th[scope="row"] {
-  background-color: #1c1830;
+  background-color: #1e1832;
+}
+
+.leaderboard-table tbody tr[data-tier="Diamond"]:hover th[scope="row"] {
+  background-color: #122635;
+}
+
+.leaderboard-table tbody tr[data-tier="Gold"]:hover th[scope="row"] {
+  background-color: #262113;
+}
+
+.leaderboard-table tbody tr[data-tier="Silver"]:hover th[scope="row"] {
+  background-color: #1f242f;
+}
+
+.leaderboard-table tbody tr[data-tier="Bronze"]:hover th[scope="row"] {
+  background-color: #281c15;
 }
 
 /* Remove padding from <th> only when it contains a sortable <button> */

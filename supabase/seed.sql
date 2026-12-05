@@ -42,8 +42,8 @@ values
   ),
   (
     2,
-    'Tier Structure (Celestial, Mythical, Champion)',
-    'Rankings are currently organized into three tiers: Celestial (top elite), Mythical (high-level specialists and all-rounders), and Champion (verified competitive leaderboard players). Tier boundaries are reviewed periodically by the moderation team.'
+    'Tier Structure (Top 100 Ladder)',
+    'Rankings are organized into seven tiers: Celestial (#1–5), Mythical (#6–10), Champion (#11–15), Diamond (#16–20), Gold (#21–25), Silver (#26–30), and Bronze (#31–100). Tier boundaries are reviewed periodically by the moderation team.'
   ),
   (
     3,
@@ -67,28 +67,28 @@ values
   (1,  'KingPiplupi',        'Celestial', array['Bounces', 'Corner Cutting', 'Momentum'],           'PC',   'USA',         'us',     1,    9.79, 9.70, 8.30, 7.80, 'Vzkey'),
   (2,  'c2duy',              'Celestial', array['Routes', 'Bounces', 'Corner Cutting'],             'PC',   'Vietnam',     'vn',     2,    9.75, 9.67, 7.80, 8.00, 'Vzkey'),
   (3,  'scatpac392',         'Celestial', array['Routes', 'Bounces', 'Corner Cutting', 'Momentum'], 'PC',   'Scotland',    'gb-sct', 3,    9.76, 9.72, 7.60, 8.20, 'Vzkey'),
-  (4,  'Th4nderStrike',      'Mythical',  array['Routes', 'Corner Cutting', 'Transitions'],         'PC',   'Cambodia',    'kh',     1,    9.75, 9.70, 7.50, 8.60, 'Vzkey'),
-  (5,  'Chesnq',             'Mythical',  array['Routes', 'Transitions', 'Corner Cutting'],         'PC',   'Sweden',      'se',     3,    9.75, 9.67, 7.66, 8.60, 'Vzkey'),
+  (4,  'Th4nderStrike',      'Celestial', array['Routes', 'Corner Cutting', 'Transitions'],         'PC',   'Cambodia',    'kh',     1,    9.75, 9.70, 7.50, 8.60, 'Vzkey'),
+  (5,  'Chesnq',             'Celestial', array['Routes', 'Transitions', 'Corner Cutting'],         'PC',   'Sweden',      'se',     3,    9.75, 9.67, 7.66, 8.60, 'Vzkey'),
   (6,  '1tzFuze',            'Mythical',  array['Corner Cutting'],                                  'PC',   'Lithuania',   'lt',     1,    9.72, 9.65, 7.60, 7.80, 'Vzkey'),
   (7,  'WlwLoverYuri',       'Mythical',  array['Corner Cutting'],                                  'PC',   'Vietnam',     'vn',     1,    9.71, 9.63, 7.60, 7.90, 'Vzkey'),
   (8,  'IIllIIIlllIIl',      'Mythical',  array['Routes', 'Bounces'],                               'PC',   'Germany',     'de',     8,    9.71, 9.65, 7.50, 8.00, 'Vzkey'),
   (9,  'ChampionLegend500',  'Mythical',  array['Bounces'],                                         'PC',   'Philippines', 'ph',     3,    9.71, 9.67, 7.40, 8.00, 'Vzkey'),
   (10, 'avangelics',         'Mythical',  array['Bounces', 'Corner Cutting'],                       'PC',   'USA',         'us',     1,    9.70, 9.70, 7.30, 7.90, 'Vzkey'),
-  (11, 'Cookeizu',           'Mythical',  array['Corner Cutting'],                                  'PC',   'India',       'in',     7,    9.65, 9.63, 7.30, 7.40, 'Vzkey'),
+  (11, 'Cookeizu',           'Champion',  array['Corner Cutting'],                                  'PC',   'India',       'in',     7,    9.65, 9.63, 7.30, 7.40, 'Vzkey'),
   (12, 'poikljuhyqtyq',      'Champion',  array['Corner Cutting', 'Bounces'],                       'PC',   'Russia',      'ru',     null, 9.69, 9.63, 7.40, 8.00, 'Vzkey'),
   (13, 'Issketou',           'Champion',  array['Corner Cutting', 'Routes'],                        'PC',   'Finland',     'fi',     10,   9.68, 9.63, 7.50, 7.40, 'Vzkey'),
   (14, '0vxxr',              'Champion',  array['Corner Cutting'],                                  'PC',   'UAE',         'ae',     13,   9.64, 9.60, 7.40, 7.20, 'Vzkey'),
   (15, 'TV_toNew',           'Champion',  array['Corner Cutting'],                                  'PC',   'Russia',      'ru',     null, 9.65, 9.63, 7.20, 7.70, 'Vzkey'),
-  (16, 'Vzkey',              'Champion',  array['Corner Cutting'],                                  'PC',   'Venezuela',   've',     4,    9.59, 9.58, 7.10, 7.30, 'Vzkey'),
-  (17, 'vish4k',             'Champion',  array['Corner Cutting', 'Routes'],                        'PC',   'India',       'in',     4,    9.65, 9.58, 7.40, 7.70, 'Vzkey'),
-  (18, 'MeProAtEverything5', 'Champion',  array['Corner Cutting'],                                  'iPad', 'Lebanon',     'lb',     1,    9.67, 9.60, 7.40, 7.80, 'Vzkey'),
-  (19, 'pkstight',           'Champion',  array['Corner Cutting'],                                  'PC',   'Lebanon',     'lb',     2,    9.61, 9.55, 7.50, 7.00, 'Vzkey'),
-  (20, 'Pipetas23',          'Champion',  array['Routes'],                                          'PC',   'Chile',       'cl',     null, 9.51, 9.55, 6.90, 7.10, 'Vzkey'),
-  (21, 'dr7ccco',            'Champion',  array['Routes'],                                          'PC',   'Turkey',      'tr',     null, 9.57, 9.60, 7.00, 7.30, 'Vzkey'),
-  (22, 'kjugaioio2',         'Champion',  array['Routes', 'Corner Cutting'],                        'PC',   'Brazil',      'br',     null, 9.57, 9.53, 7.20, 7.20, 'Vzkey'),
-  (23, 'Josep574',           'Champion',  array['Corner Cutting', 'Routes'],                        'PC',   'Spain',       'es',     null, 9.49, 9.50, 6.80, 7.50, 'Vzkey'),
-  (24, 'BoscoMM',            'Champion',  array['Corner Cutting'],                                  'PC',   'Hong Kong',   'hk',     null, 9.52, 9.53, 6.90, 7.30, 'Vzkey'),
-  (25, 'beat4chater',        'Champion',  array['Corner Cutting'],                                  'PC',   'India',       'in',     null, 9.48, 9.48, 7.00, 6.90, 'Vzkey');
+  (16, 'Vzkey',              'Diamond',   array['Corner Cutting'],                                  'PC',   'Venezuela',   've',     4,    9.59, 9.58, 7.10, 7.30, 'Vzkey'),
+  (17, 'vish4k',             'Diamond',   array['Corner Cutting', 'Routes'],                        'PC',   'India',       'in',     4,    9.65, 9.58, 7.40, 7.70, 'Vzkey'),
+  (18, 'MeProAtEverything5', 'Diamond',   array['Corner Cutting'],                                  'iPad', 'Lebanon',     'lb',     1,    9.67, 9.60, 7.40, 7.80, 'Vzkey'),
+  (19, 'pkstight',           'Diamond',   array['Corner Cutting'],                                  'PC',   'Lebanon',     'lb',     2,    9.61, 9.55, 7.50, 7.00, 'Vzkey'),
+  (20, 'Pipetas23',          'Diamond',   array['Routes'],                                          'PC',   'Chile',       'cl',     null, 9.51, 9.55, 6.90, 7.10, 'Vzkey'),
+  (21, 'dr7ccco',            'Gold',      array['Routes'],                                          'PC',   'Turkey',      'tr',     null, 9.57, 9.60, 7.00, 7.30, 'Vzkey'),
+  (22, 'kjugaioio2',         'Gold',      array['Routes', 'Corner Cutting'],                        'PC',   'Brazil',      'br',     null, 9.57, 9.53, 7.20, 7.20, 'Vzkey'),
+  (23, 'Josep574',           'Gold',      array['Corner Cutting', 'Routes'],                        'PC',   'Spain',       'es',     null, 9.49, 9.50, 6.80, 7.50, 'Vzkey'),
+  (24, 'BoscoMM',            'Gold',      array['Corner Cutting'],                                  'PC',   'Hong Kong',   'hk',     null, 9.52, 9.53, 6.90, 7.30, 'Vzkey'),
+  (25, 'beat4chater',        'Gold',      array['Corner Cutting'],                                  'PC',   'India',       'in',     null, 9.48, 9.48, 7.00, 6.90, 'Vzkey');
 
 -- 5. Initial Audit Log Entry
 insert into public.audit_logs (action, target_name, summary, moderator_name)
