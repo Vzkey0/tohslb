@@ -53,6 +53,33 @@ export const SEED_MODERATORS: Moderator[] = [
     active: true,
     createdAt: SEED_TIMESTAMP,
   },
+  {
+    id: 'mod-2',
+    displayName: 'Duy',
+    email: 'robloxdavidduy@gmail.com',
+    discordUsername: '',
+    role: 'moderator',
+    active: true,
+    createdAt: SEED_TIMESTAMP,
+  },
+  {
+    id: 'mod-3',
+    displayName: 'Tain',
+    email: 'taintheepic@gmail.com',
+    discordUsername: '',
+    role: 'moderator',
+    active: true,
+    createdAt: SEED_TIMESTAMP,
+  },
+  {
+    id: 'mod-4',
+    displayName: 'Cheese',
+    email: 'cheeseokoklolsure@gmail.com',
+    discordUsername: '',
+    role: 'moderator',
+    active: true,
+    createdAt: SEED_TIMESTAMP,
+  },
 ];
 
 export const SEED_AUDIT_LOGS: AuditLogEntry[] = [

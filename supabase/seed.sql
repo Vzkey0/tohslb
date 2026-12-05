@@ -6,12 +6,10 @@
 -- 1. Authorized Moderators (only active emails in this table can log in & edit)
 insert into public.moderators (display_name, email, role, active)
 values
-  ('Vzkey', 'vzkeyyy@gmail.com', 'owner', true)
-  -- Add the remaining 4 moderators below (or via the Owner Mod Panel):
-  -- ,('Mod 2', 'mod2@gmail.com', 'moderator', true)
-  -- ,('Mod 3', 'mod3@gmail.com', 'moderator', true)
-  -- ,('Mod 4', 'mod4@gmail.com', 'moderator', true)
-  -- ,('Mod 5', 'mod5@gmail.com', 'moderator', true)
+  ('Vzkey',  'vzkeyyy@gmail.com',           'owner',     true),
+  ('Duy',    'robloxdavidduy@gmail.com',    'moderator', true),
+  ('Tain',   'taintheepic@gmail.com',       'moderator', true),
+  ('Cheese', 'cheeseokoklolsure@gmail.com', 'moderator', true)
 on conflict (email) do update set
   display_name = excluded.display_name,
   role = excluded.role,
