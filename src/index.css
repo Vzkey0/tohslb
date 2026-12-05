@@ -1,0 +1,602 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ToHSLB — Competitive Dark Glassmorphic Theme & Precision Motion System
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: #070911;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  caret-color: #f59e0b;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: #070911;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Browser surface polish: selection, focus rings, scrollbars, typography */
+::selection {
+  background-color: rgba(245, 158, 11, 0.32);
+  color: #fef3c7;
+}
+
+:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark theme native <select> options on Windows/Chromium */
+select option {
+  background-color: #0b1020;
+  color: #f1f5f9;
+}
+
+/* Custom Dark Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.32) rgba(15, 23, 42, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 13, 24, 0.55);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(203, 213, 225, 0.45);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ==========================================================================
+   Tower of Hell Blurred Atmospheric Backdrop (static single-paint layer)
+   ========================================================================== */
+.tower-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #060810;
+}
+
+.tower-backdrop-img {
+  position: absolute;
+  inset: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  object-fit: cover;
+  object-position: center 45%;
+  filter: blur(6px) hue-rotate(24deg) saturate(0.75) brightness(0.84);
+  transform: scale(1.02);
+}
+
+.tower-backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 90% 65% at 50% 15%,
+      rgba(37, 99, 235, 0.14) 0%,
+      rgba(30, 58, 138, 0.18) 45%,
+      rgba(7, 11, 24, 0.44) 90%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 18, 42, 0.24) 0%,
+      rgba(8, 14, 32, 0.34) 50%,
+      rgba(6, 10, 22, 0.5) 100%
+    );
+}
+
+/* Dark Glassmorphic Surfaces (high-contrast legible panels) */
+.glass-panel {
+  background: rgba(8, 12, 23, 0.87);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 60px -12px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.glass-header {
+  background: rgba(7, 10, 19, 0.88);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.82);
+}
+
+/* ==========================================================================
+   Tactile Interactive Buttons & Hover Tweens (composited transform/opacity)
+   ========================================================================== */
+.btn-press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Primary competitive CTA with GPU-composited sheen sweep on hover */
+.btn-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: linear-gradient(135deg, #f59e0b 0%, #f97316 52%, #ec4899 100%);
+  color: #090b12;
+  border: 1px solid rgba(254, 240, 138, 0.45);
+  box-shadow: 0 6px 20px -6px rgba(249, 115, 22, 0.55);
+  transition:
+    transform 160ms var(--ease-out),
+    filter 180ms ease;
+}
+
+.btn-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 420ms var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-cta:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Secondary elevated competitive button (Discord, Compare, Edit) */
+.btn-surface {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-surface:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Tier interactive chip hover glow via composited ::before opacity */
+.tier-chip {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.tier-chip:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-cta:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+    filter: brightness(1.07);
+  }
+
+  .btn-cta:hover:not(:disabled)::after {
+    transform: translateX(125%);
+  }
+
+  .btn-surface:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+
+  .tier-chip:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .player-name-link {
+    transition:
+      transform 160ms var(--ease-out),
+      color 150ms ease;
+  }
+
+  tr:hover .player-name-link {
+    transform: translateX(2px);
+  }
+}
+
+/* Subtle section entrance tween (composited opacity + translateY) */
+@keyframes sectionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-enter {
+  animation: sectionEnter 220ms var(--ease-out);
+}
+
+/* Portal-mounted Flag Country Tooltip (escapes all table/row stacking contexts) */
+@keyframes flagTooltipInAbove {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% + 4px)) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+@keyframes flagTooltipInBelow {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.flag-portal-tooltip[data-placement="above"] {
+  transform: translate(-50%, -100%);
+  transform-origin: bottom center;
+  animation: flagTooltipInAbove 140ms var(--ease-out);
+}
+
+.flag-portal-tooltip[data-placement="below"] {
+  transform: translate(-50%, 0);
+  transform-origin: top center;
+  animation: flagTooltipInBelow 140ms var(--ease-out);
+}
+
+/* Smooth filter drawer expand/collapse */
+.filter-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms var(--ease-out),
+    opacity 180ms ease;
+}
+
+.filter-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.filter-drawer-inner {
+  overflow: hidden;
+}
+
+/* Stat bar fill tween (composited scaleX from left) */
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.stat-bar-fill {
+  transform-origin: left center;
+  animation: barGrow 420ms var(--ease-out) both;
+}
+
+/* Visually hidden live region (modern-web-guidance: sortable-table) */
+.sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Native <dialog> Top-Layer Enter & Exit Tweens
+   (modern-web-guidance: dialog, light-dismiss-a-dialog, animate-to-from-top-layer)
+   ========================================================================== */
+dialog.toh-modal {
+  margin: auto;
+  opacity: 0;
+  transform-origin: center;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.toh-modal {
+    transform: scale(0.96) translateY(6px);
+  }
+}
+
+dialog.toh-modal[open]:where(:not([data-closing])) {
+  display: block;
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1) translateY(0);
+
+    @starting-style {
+      transform: scale(0.96) translateY(6px);
+    }
+  }
+}
+
+dialog.toh-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.toh-modal::backdrop {
+  background-color: rgba(3, 5, 12, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+dialog.toh-modal[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(3, 5, 12, 0.72);
+  backdrop-filter: blur(6px);
+
+  @starting-style {
+    background-color: rgba(3, 5, 12, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* ==========================================================================
+   Responsive & Sortable Dark Glass Leaderboard Table
+   ========================================================================== */
+.leaderboard-table-wrapper {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-inline-size: 100%;
+  max-block-size: min(74vh, 880px);
+  container-type: inline-size;
+  background: rgba(8, 12, 23, 0.89);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 28px 64px -12px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.leaderboard-table {
+  width: 100%;
+  min-inline-size: 980px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.leaderboard-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+}
+
+.leaderboard-table thead th {
+  background-color: #0c1120;
+}
+
+/* Opaque sticky row header so horizontally scrolled cells never bleed through */
+.leaderboard-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 10;
+  background-color: #0d1221;
+  transition: background-color 140ms ease;
+}
+
+.leaderboard-table tbody tr[data-tier="Celestial"] th[scope="row"] {
+  background-color: #161414;
+}
+
+.leaderboard-table tbody tr[data-tier="Mythical"] th[scope="row"] {
+  background-color: #171019;
+}
+
+.leaderboard-table tbody tr[data-tier="Champion"] th[scope="row"] {
+  background-color: #121121;
+}
+
+.leaderboard-table tbody tr:hover th[scope="row"] {
+  background-color: #1a2136;
+}
+
+.leaderboard-table tbody tr[data-tier="Celestial"]:hover th[scope="row"] {
+  background-color: #241d15;
+}
+
+.leaderboard-table tbody tr[data-tier="Mythical"]:hover th[scope="row"] {
+  background-color: #251521;
+}
+
+.leaderboard-table tbody tr[data-tier="Champion"]:hover th[scope="row"] {
+  background-color: #1c1830;
+}
+
+/* Remove padding from <th> only when it contains a sortable <button> */
+.leaderboard-table thead th:has(> button) {
+  padding: 0;
+}
+
+/* Drive sort direction indicator purely from th[aria-sort] */
+.leaderboard-table thead th .sort-icon-asc,
+.leaderboard-table thead th .sort-icon-desc {
+  opacity: 0.25;
+  transition: opacity 120ms ease;
+}
+
+.leaderboard-table thead th[aria-sort="ascending"] .sort-icon-asc {
+  opacity: 1;
+  color: #fbbf24;
+}
+
+.leaderboard-table thead th[aria-sort="descending"] .sort-icon-desc {
+  opacity: 1;
+  color: #fbbf24;
+}
+
+/* Responsive stacked card layout on narrow containers (< 600px) */
+@container (width < 600px) {
+  .leaderboard-table-wrapper {
+    max-block-size: none;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .leaderboard-table {
+    min-inline-size: 0;
+  }
+
+  .leaderboard-table,
+  .leaderboard-table thead,
+  .leaderboard-table tbody,
+  .leaderboard-table tr,
+  .leaderboard-table th,
+  .leaderboard-table td {
+    display: block;
+  }
+
+  .leaderboard-table thead {
+    display: none;
+  }
+
+  .leaderboard-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.875rem;
+    overflow: hidden;
+    background: rgba(12, 16, 29, 0.88);
+  }
+
+  .leaderboard-table tbody th[scope="row"] {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 5;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .leaderboard-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .leaderboard-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .leaderboard-table tbody td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility (gentler fades, zero transform movement)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .section-enter,
+  .stat-bar-fill,
+  .flag-portal-tooltip {
+    animation-duration: 1ms;
+  }
+
+  .btn-cta::after {
+    display: none;
+  }
+
+  dialog.toh-modal,
+  dialog.toh-modal::backdrop {
+    transition-duration: 100ms;
+  }
+
+  .btn-cta:hover,
+  .btn-surface:hover,
+  .tier-chip:hover,
+  .btn-press:active,
+  .btn-cta:active,
+  .btn-surface:active,
+  .tier-chip:active {
+    transform: none;
+  }
+}
